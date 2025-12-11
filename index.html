@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Athena Board – Delivery UI Kit</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://devfortress.com/wp-content/uploads/2025/10/Logo-square-1000px-transparent-background.png"
+  />
+
+  <!-- Fonts / Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Rubik:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+
+  <style>
+    :root{
+      /* Delivery theme */
+      --brand: #ff8b7a;          /* soft peach / coral */
+      --brand-dark: #e4604d;
+      --mint: #c7efe6;           /* mint breeze */
+      --sand: #ffd69b;           /* warm sand */
+      --ink-light: #fef9f6;
+      --ink-dark: #1e2430;
+
+      --bg1:#141824;
+      --bg2:#212b3b;
+      --card:#ffffff;
+      --stroke:#e5ecf6;
+      --panel:#f7fafc;
+      --chip:#ffc7c2;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:'Rubik','Karla','Roboto',Arial,sans-serif;
+      background:radial-gradient(circle at top, #262f43 0, #141824 55%);
+      color:var(--ink-light);
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 24px 40px;
+    }
+
+    /* ===== Header (Athena spec) ===== */
+    header{
+      background:var(--mint);
+      color:var(--ink-dark);
+      padding:26px 0 24px;
+      border-bottom:4px solid #b4dcd2;
+      border-radius:0 0 28px 28px;
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+    }
+
+    .brand-wrap{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .brand-wrap img{
+      width:64px;
+      height:64px;
+      object-fit:contain;
+      display:block;
+    }
+
+    .brand-title h1{
+      margin:0;
+      font:800 2.1rem/1.1 Rubik,Arial,sans-serif;
+      color:#1c2833;
+    }
+
+    .brand-title p{
+      margin:.25rem 0 0;
+      font:400 1.02rem Karla,Arial,sans-serif;
+      color:#20323e;
+    }
+
+    .brand-title strong{
+      font-weight:800;
+    }
+
+    .cta-buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 22px;
+      border:none;
+      border-radius:999px;
+      font-weight:700;
+      text-decoration:none;
+      cursor:pointer;
+      font-family:inherit;
+      transition:transform .14s ease, box-shadow .14s ease, filter .14s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .btn-primary{
+      background:var(--brand);
+      color:#3b1111;
+      box-shadow:0 6px 16px rgba(255,139,122,.55);
+    }
+
+    .btn-primary:hover{
+      filter:brightness(1.05);
+      transform:translateY(-1px);
+      box-shadow:0 10px 22px rgba(255,139,122,.66);
+    }
+
+    .btn-secondary{
+      background:#ffffff;
+      color:#1f2835;
+      border:2px solid #d3e5de;
+    }
+
+    .btn-secondary:hover{
+      background:#f8fcfb;
+      transform:translateY(-1px);
+    }
+
+    /* ===== Gallery ===== */
+    .gallery-section{
+      background:rgba(10,16,30,.55);
+      border-radius:32px;
+      margin:28px auto 32px;
+      padding:34px 18px 40px;
+      border:1px solid rgba(255,255,255,.04);
+      backdrop-filter: blur(6px);
+      box-shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+
+    .gallery-title{
+      text-align:center;
+      margin:0 0 18px;
+      font:800 2rem Rubik,Arial,sans-serif;
+      color:var(--mint);
+    }
+
+    .gallery-subtitle{
+      text-align:center;
+      margin:0 0 26px;
+      font:400 .98rem Karla,Arial,sans-serif;
+      color:#c7d2e7;
+    }
+
+    .grid{
+      display:grid;
+      gap:26px;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    }
+
+    .card{
+      background:var(--card);
+      border:2px solid var(--stroke);
+      border-radius:22px;
+      box-shadow:0 10px 22px rgba(5,7,16,.35);
+      padding:16px 16px 18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 32px rgba(5,7,16,.55);
+      border-color:#cdd8ff;
+    }
+
+    .thumb{
+      width:100%;
+      aspect-ratio:4/3;
+      border-radius:16px;
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      overflow:hidden;
+      display:block;
+    }
+
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .caption{
+      margin:12px 0 0;
+      text-align:center;
+      font:800 1.02rem Karla,Arial,sans-serif;
+      color:#1f2835;
+    }
+
+    /* ===== Info / Stats / Instructions ===== */
+    .info-section{
+      margin:24px auto 28px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:22px;
+    }
+
+    .info-card{
+      background:#202836;
+      color:#f4f7ff;
+      border-radius:20px;
+      padding:22px 18px 18px;
+      box-shadow:0 10px 26px rgba(0,0,0,.5);
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .info-icon{
+      font-size:1.9rem;
+      margin-bottom:8px;
+      color:var(--sand);
+    }
+
+    .info-title{
+      font-weight:800;
+      margin-bottom:4px;
+      font-size:1.02rem;
+    }
+
+    .info-text{
+      font:400 .94rem Karla,Arial,sans-serif;
+      color:#dde5ff;
+    }
+
+    .info-text a{
+      color:var(--mint);
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    .info-text a:hover{
+      text-decoration:underline;
+    }
+
+    .stats-section{
+      margin: 10px auto 26px;
+      display:flex;
+      justify-content:center;
+      gap:44px;
+      flex-wrap:wrap;
+    }
+
+    .stat-card{
+      text-align:center;
+      font-family:Karla,Arial,sans-serif;
+      color:#e7edf9;
+    }
+
+    .stat-main{
+      font:800 2.2rem Rubik,Arial,sans-serif;
+      color:var(--sand);
+    }
+
+    .stat-card div:last-child{
+      font-size:.9rem;
+      opacity:.9;
+    }
+
+    .instructions-section{
+      background:#202836;
+      color:#f4f7ff;
+      border-radius:24px;
+      padding:22px 18px 20px;
+      width:95%;
+      margin: 0 auto 26px;
+      text-align:center;
+      box-shadow:0 10px 26px rgba(0,0,0,.5);
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .instructions-section h4{
+      margin:0 0 10px;
+      font:800 1.05rem Rubik,Arial,sans-serif;
+      color:var(--mint);
+    }
+
+    footer{
+      padding:22px 0 12px;
+      text-align:center;
+      background:#121623;
+      border-top:2px solid #262f43;
+      color:#b2bddc;
+      font:400 .9rem Karla,Arial,sans-serif;
+    }
+
+    footer a{
+      color:var(--mint);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer a:hover{
+      text-decoration:underline;
+    }
+
+    /* small screens */
+    @media (max-width:600px){
+      header{
+        border-radius:0 0 20px 20px;
+        padding:20px 0 18px;
+      }
+      .brand-title h1{
+        font-size:1.7rem;
+      }
+      .gallery-section{
+        padding:26px 14px 30px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="brand-wrap">
+        <img src="https://devfortress.com/wp-content/uploads/2025/10/Logo-square-1000px-transparent-background.png"
+             alt="Athena Board logo">
+        <div class="brand-title">
+          <h1>Athena Board</h1>
+          <p>
+            prefab library of <strong>12</strong> ready-to-use delivery &amp; logistics
+            components for <strong>Delivery UI Kit</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a
+          href="https://excalidraw.com/?addLibrary=https%3A%2F%2Fraw.githubusercontent.com%2Fexcalidraw%2Fexcalidraw-libraries%2Fjessenahat-delivery-ui-kit-library-1765400268282%2Flibraries%2Fjessenahat%2Fdelivery-ui-kit-library.excalidrawlib%3Fraw%3Dtrue"
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="material-icons">add</i>
+          Add to Whiteboard
+        </a>
+
+        <a
+          href="https://github.com/DevFortress-Inc/excalidraw-libraries"
+          class="btn btn-secondary"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fa-brands fa-github"></i>
+          View on GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== Gallery ===== -->
+    <section class="gallery-section">
+      <h2 class="gallery-title">Library Preview</h2>
+      <p class="gallery-subtitle">
+        Mobile-first cards, trackers and status screens to visualize parcel
+        journeys, drivers and delivery flows.
+      </p>
+
+      <div class="grid">
+
+        <!-- 1 Dashboard -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryDashboard.png" alt="Delivery dashboard overview prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Dashboard</figcaption>
+        </article>
+
+        <!-- 2 Calendar tracker -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryCalendarTracker.png" alt="Delivery calendar tracker prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Calendar Tracker</figcaption>
+        </article>
+
+        <!-- 3 Search + info -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliverySearchInfo.png" alt="Search and package info prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Search &amp; Info</figcaption>
+        </article>
+
+        <!-- 4 Order status timeline -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryOrderStatus.png" alt="Order status card prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Order Status Timeline</figcaption>
+        </article>
+
+        <!-- 5 Unit converter -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/UnitConverter.png" alt="Unit converter prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Unit Converter</figcaption>
+        </article>
+
+        <!-- 6 Chat support -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/ChatSupportPage.png" alt="Chat support page prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Chat Support Page</figcaption>
+        </article>
+
+        <!-- 7 Filter tags -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryFilterTags.png" alt="Delivery filter tags prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Filter Tags</figcaption>
+        </article>
+
+        <!-- 8 Route map -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryRouteMap.png" alt="Delivery route map prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Route Map</figcaption>
+        </article>
+
+        <!-- 9 Delivery details card -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryDetailsCard.png" alt="Delivery details card prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Details Card</figcaption>
+        </article>
+
+        <!-- 10 Profile actions -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/ProfileActionsPage.png" alt="Profile actions page prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Profile Actions Page</figcaption>
+        </article>
+
+        <!-- 11 Profile info card -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/ProfileInfoCard.png" alt="Profile info card prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Profile Info Card</figcaption>
+        </article>
+
+        <!-- 12 Delivery register -->
+        <article class="card">
+          <figure class="thumb">
+            <img src="images/DeliveryRegisterPage.png" alt="Delivery register page prefab" loading="lazy">
+          </figure>
+          <figcaption class="caption">Delivery Register Page</figcaption>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== About / How-to / Signature ===== -->
+    <section class="info-section">
+      <div class="info-card">
+        <div class="info-icon"><i class="material-icons">local_shipping</i></div>
+        <div class="info-title">Delivery UI Kit</div>
+        <div class="info-text">
+          A compact set of parcel tracking, courier, and account screens designed
+          for delivery and logistics apps. Mix, duplicate, and customize in your
+          Athena Board workspace.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-paint-roller"></i></div>
+        <div class="info-title">Soft Peach &amp; Mint Palette</div>
+        <div class="info-text">
+          Built with a friendly palette (Soft Peach, Warm Sand, Mint Breeze) so
+          your flows feel approachable while still staying professional.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🌐</div>
+        <div class="info-title">Open &amp; Shareable</div>
+        <div class="info-text">
+          Assets by <strong>Jessica Nahat</strong>.
+          You’re free to use this library in your projects.<br/>
+          GitHub: <a href="https://github.com/Jessenahat" target="_blank" rel="noopener">
+          github.com/Jessenahat</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-main">12</div>
+        <div>Delivery Components</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-main">100%</div>
+        <div>Free &amp; Open Source</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-main">∞</div>
+        <div>Flow Variations</div>
+      </div>
+    </section>
+
+    <section class="instructions-section">
+      <h4>How to add this library</h4>
+      <div>
+        Click the <strong>Add to Whiteboard</strong> button at the top.
+        The library loads in seconds — you’ll see a new entry in the
+        <em>Libraries</em> panel inside Athena Board / Excalidraw.
+      </div>
+      <div style="margin-top:10px;font-size:.9rem;">
+        Tip: duplicate a prefab, detach the group, and tweak colors / text to fit
+        your product branding.
+      </div>
+    </section>
+
+    <footer>
+      Athena Board – Delivery UI Kit • Open source •
+      © <span id="year"></span> Jessica Nahat •
+      <a href="mailto:jessicanahat@gmail.com">Contact</a>
+    </footer>
+  </div>
+
+  <script>
+    // keep footer year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
